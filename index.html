@@ -277,6 +277,51 @@ h1,h2,h3,p{margin:0}
 .how b{display:block;color:var(--color-text-primary);font-weight:700;font-size:15px}
 .sinput{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border:1.5px solid var(--color-text-primary);border-radius:14px;margin:4px 0 16px}
 .sinput input{flex:1;border:0;outline:0;font:500 16px/22px var(--font-body);background:none}
+/* Review booking / 00b · Parsing (shimmer loader) */
+:root{
+  --color-text-tertiary:#808080; --color-text-strong:#2c2c2c;
+  --color-bg-brand-subtle:#e7f4ee; --color-bg-brand-track:#cfe7dc; --color-border-card:rgba(0,0,0,.12);
+  --color-bg-disabled:#dedede; --color-shimmer-base:#e5e5e5; --color-shimmer-highlight:#f6f6f6;
+}
+.topbar--review{background:var(--color-bg-page);-webkit-backdrop-filter:none;backdrop-filter:none;padding:calc(var(--safe-top) + 12px) 0 4px}
+.topbar--review .topbar__row{grid-template-columns:42px 1fr 42px;padding:0 20px}
+.topbar--review .back{width:42px;height:42px;box-shadow:none;border-color:var(--color-border-subtle)}
+.topbar--review h1{font:700 14px/20px var(--font-body);letter-spacing:0}
+.rv{display:flex;flex-direction:column;gap:16px;padding:12px 20px calc(190px + var(--safe-bottom))}
+.rv-status{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--color-bg-brand-subtle)}
+.rv-status__spin{flex:none;animation:rv-spin .9s linear infinite}
+.rv-status__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.rv-status__title{font:700 14px/20px var(--font-body)}
+.rv-status__sub{font:500 12px/16px var(--font-body);color:var(--color-text-tertiary)}
+.rv-progress{height:4px;border-radius:2px;background:var(--color-bg-brand-track);overflow:hidden}
+.rv-progress i{display:block;height:100%;width:18%;border-radius:2px;background:var(--color-bg-brand)}
+.rv-progress.run i{animation:rv-fill 14s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes rv-spin{to{transform:rotate(360deg)}}
+@keyframes rv-fill{0%{width:0}8%{width:18%}100%{width:72%}}
+.rv-title{font:800 24px/30px var(--font-display);letter-spacing:-.01em}
+.rv-card{display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:16px;background:var(--color-bg-surface);border:.8px solid var(--color-border-card)}
+.rv-card__head{display:flex;justify-content:space-between;align-items:center}
+.rv-card__head h2{font:800 18px/24px var(--font-display)}
+.rv-edit{font:700 14px/20px var(--font-body);color:var(--color-text-tertiary);opacity:.45}
+.rv-hotel{display:flex;gap:12px;align-items:center}
+.rv-hotel__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.rv-dates{display:flex;justify-content:space-between;align-items:center}
+.rv-date{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rv-date--end{align-items:flex-end}
+.rv-label{font:500 12px/16px var(--font-body);color:var(--color-text-tertiary)}
+.rv-div{height:1px;background:var(--color-border-subtle)}
+.rv-row{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.rv-row__shim{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.rv-row__sub{height:20px}
+.shim{display:block;border-radius:6px;background:linear-gradient(90deg,var(--color-shimmer-base) 0%,var(--color-shimmer-highlight) 50%,var(--color-shimmer-base) 100%) 0 0/200% 100%;animation:shimmer 1.4s ease-in-out infinite}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.rv-foot{position:fixed;left:50%;bottom:0;z-index:20;transform:translateX(-50%);width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 20px calc(20px + var(--safe-bottom));background:var(--color-bg-surface);border-top:1px solid var(--color-border-subtle)}
+.rv-foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:80px;background:linear-gradient(rgba(250,250,249,0),var(--color-bg-page));pointer-events:none}
+.rv-foot__note{font:500 14px/20px var(--font-body);color:var(--color-text-tertiary)}
+.rv-foot .btn{height:54px;background:var(--color-bg-disabled);color:var(--color-text-tertiary);cursor:not-allowed}
+.rv-foot__alt{font:700 14px/20px var(--font-body);color:var(--color-text-strong);min-height:36px}
+@media (prefers-reduced-motion:reduce){.shim,.rv-status__spin,.rv-progress.run i{animation:none}}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:8px 14px;border:1px solid var(--color-border-default);border-radius:999px;font:700 14px/20px var(--font-body)}
 .label{font:700 12px/16px var(--font-body);letter-spacing:.04em;text-transform:uppercase;color:var(--color-icon-secondary);margin:18px 0 10px}
@@ -351,6 +396,56 @@ h1,h2,h3,p{margin:0}
       <div class="topbar__row"><button class="back press" data-action="search-back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span><span></span></div>
     </header>
     <div class="pad" id="search-body"></div>
+  </main>
+
+  <!-- REVIEW BOOKING · 00b Parsing (shimmer while the voucher is read) -->
+  <main class="screen" id="screen-review" aria-busy="true" hidden>
+    <header class="topbar topbar--review">
+      <div class="topbar__row">
+        <button class="back press" data-action="review-back" aria-label="Back"><img src="assets/icon-arrow-left.svg" width="18" height="18" alt=""></button>
+        <h1>Review booking</h1><span></span>
+      </div>
+    </header>
+    <div class="rv">
+      <div class="rv-status" role="status">
+        <img class="rv-status__spin" src="assets/spinner.svg" width="28" height="28" alt="">
+        <div class="rv-status__text">
+          <p class="rv-status__title">Reading your voucher</p>
+          <p class="rv-status__sub">Next: finding the same room on Onto</p>
+          <div class="rv-progress" id="rv-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <h2 class="rv-title">Your booking</h2>
+      <section class="rv-card" aria-label="Hotel, loading">
+        <div class="rv-card__head"><h2>Hotel</h2></div>
+        <div class="rv-hotel" aria-hidden="true">
+          <span class="shim" style="width:56px;height:56px;border-radius:10px;flex:none"></span>
+          <div class="rv-hotel__text"><span class="shim" style="width:180px;max-width:100%;height:18px"></span><span class="shim" style="width:130px;height:12px"></span></div>
+        </div>
+      </section>
+      <section class="rv-card" aria-label="Your stay, loading">
+        <div class="rv-card__head"><h2>Your stay</h2><span class="rv-edit" aria-disabled="true">Edit</span></div>
+        <div class="rv-dates">
+          <div class="rv-date"><p class="rv-label">Check-in</p><span class="shim" style="width:92px;height:16px"></span><span class="shim" style="width:64px;height:10px"></span></div>
+          <div class="rv-date rv-date--end"><p class="rv-label">Check-out</p><span class="shim" style="width:92px;height:16px"></span><span class="shim" style="width:64px;height:10px"></span></div>
+        </div>
+        <div class="rv-div"></div>
+        <div class="rv-row"><p class="rv-label">Room</p><div class="rv-row__shim"><span class="shim" style="width:150px;height:16px"></span><span class="shim" style="width:100px;height:10px"></span></div><span class="rv-row__sub"></span></div>
+        <div class="rv-div"></div>
+        <div class="rv-row"><p class="rv-label">Guests</p><div class="rv-row__shim"><span class="shim" style="width:150px;height:16px"></span><span class="shim" style="width:100px;height:10px"></span></div><span class="rv-row__sub"></span></div>
+      </section>
+      <section class="rv-card" aria-label="Price and cancellation, loading">
+        <div class="rv-card__head"><h2>Price &amp; cancellation</h2><span class="rv-edit" aria-disabled="true">Edit</span></div>
+        <div class="rv-row"><p class="rv-label">You paid</p><div class="rv-row__shim"><span class="shim" style="width:150px;height:16px"></span><span class="shim" style="width:100px;height:10px"></span></div><span class="rv-row__sub"></span></div>
+        <div class="rv-div"></div>
+        <div class="rv-row"><p class="rv-label">Free cancellation till</p><div class="rv-row__shim"><span class="shim" style="width:150px;height:16px"></span><span class="shim" style="width:100px;height:10px"></span></div></div>
+      </section>
+    </div>
+    <footer class="rv-foot">
+      <p class="rv-foot__note">You can review everything in a moment</p>
+      <button class="btn" disabled>Start tracking</button>
+      <button class="rv-foot__alt press" data-action="upload">Upload a different voucher</button>
+    </footer>
   </main>
 
   <nav class="tabbar" aria-label="Primary">
@@ -501,7 +596,8 @@ function render(){
   $("#screen-bookings").hidden = state.tab !== "bookings";
   $("#screen-drops").hidden = state.tab !== "drops";
   $("#screen-search").hidden = state.tab !== "search";
-  document.body.classList.toggle("subscreen", state.tab === "drops" || state.tab === "search");
+  $("#screen-review").hidden = state.tab !== "review";
+  document.body.classList.toggle("subscreen", ["drops","search","review"].includes(state.tab));
 }
 
 function openSheet(id){
@@ -552,7 +648,8 @@ document.addEventListener("click", e => {
     case "pick-file": $("#file").click(); break;
     case "sample": startTracking(); break;
     case "whatsapp": toast("Sending on WhatsApp isn’t part of this test"); break;
-    case "upload-file": toast("Uploading isn’t part of this test"); break;
+    case "upload-file": openReview(); break;
+    case "review-back": state.tab = reviewFrom; render(); window.scrollTo(0, reviewFrom === "explore" ? exploreScroll : 0); break;
     case "hotel": toast("The hotel page isn’t part of this test"); break;
     case "seeall": openDrops(); break;
     case "back": state.tab = "explore"; render(); window.scrollTo(0, exploreScroll); break;
@@ -625,6 +722,16 @@ let exploreScroll = 0;
 function openDrops(){
   exploreScroll = window.scrollY; state.tab = "drops"; renderDropList(); render(); window.scrollTo(0,0);
   const sc = $("#screen-drops"); sc.classList.remove("screen--push"); void sc.offsetWidth; sc.classList.add("screen--push");
+}
+
+// ---- Review booking (00b · Parsing: shimmer while the voucher is read) ----
+let reviewFrom = "explore";
+function openReview(){
+  closeSheet();
+  if (state.tab !== "review") { reviewFrom = state.tab; exploreScroll = window.scrollY; }
+  state.tab = "review"; render(); window.scrollTo(0,0);
+  const sc = $("#screen-review"); sc.classList.remove("screen--push"); void sc.offsetWidth; sc.classList.add("screen--push");
+  const p = $("#rv-progress"); p.classList.remove("run"); void p.offsetWidth; p.classList.add("run");
 }
 
 // ---- Search (Where → When) ----
