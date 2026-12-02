@@ -1175,11 +1175,12 @@ function renderCheckout(){
   const tg=$('cx-toggle');
   tg.onclick=()=>{ const open=tg.getAttribute('aria-expanded')!=='true'; tg.setAttribute('aria-expanded',String(open)); $('cx-more').classList.toggle('shut',!open); tg.querySelector('span').textContent=open?'Hide stay details':'View stay details'; };
   const see=$('co-see'); if(see) see.onclick=()=>{ document.querySelectorAll('#sh-pay0 .h0-date').forEach(e=>e.textContent=PAY_BY); sheet('sh-pay0'); };
-  // ---- guest detail validation: errors show on Confirm booking, then clear live as each field is fixed ----
+  // ---- guest detail validation (required only): errors show on Confirm booking, then clear live as each field is fixed ----
+  // Only empty fields are flagged; any value lets the guest continue (no format checks).
   const RULES=[
-    ['g-full', v=>v.length<2?'Enter the guest’s full name':''],
-    ['g-mail', v=>!v?'Enter an email address':(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Enter a valid email, like name@example.com')],
-    ['g-ph',   v=>{ const d=v.replace(/\D/g,''); return !d?'Enter a mobile number':(/^[6-9]\d{9}$/.test(d)?'':'Enter a valid 10-digit mobile number'); }]
+    ['g-full', v=>v?'':'Enter the guest’s full name'],
+    ['g-mail', v=>v?'':'Enter an email address'],
+    ['g-ph',   v=>v?'':'Enter a mobile number']
   ];
   const fieldOf=id=>$(id).closest('.cx-field');
   RULES.forEach(([id])=>{ const f=fieldOf(id), e=document.createElement('p'); e.className='cx-err'; e.id=id+'-err'; e.setAttribute('aria-live','polite'); f.appendChild(e); $(id).setAttribute('aria-describedby',e.id); });
