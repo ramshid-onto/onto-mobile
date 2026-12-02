@@ -725,6 +725,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #3B82
 .rf-steps li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;border-radius:50%;border:2px solid #d9d9d9;background:#fff;box-sizing:border-box}
 .rf-steps li:not(:last-child)::after{content:"";position:absolute;left:4px;top:24px;height:calc(100% - 22px);width:2px;border-radius:2px;background:#d9d9d9}
 
+/* PLP card: one price (per night, per room) */
+.hprice--one{align-items:baseline;padding-top:6px}
+.hprice--one .pn{font-size:15px;font-weight:500;color:var(--a-muted)}
+.hprice--one .pv{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.hprice--one .pv b{font-size:20px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--a-ink)}
+.hprice--one .pv em{font-style:normal;font-size:15px;font-weight:500;color:var(--a-muted)}
+
 /* ===== Onto prototype embed: the phone is the whole viewport (framed like the main prototype on desktop) ===== */
 html,body{height:100%}
 body{margin:0;padding:0;background:#e8e8e8;overscroll-behavior:none}
@@ -971,7 +978,7 @@ function renderPLP(){
     '<div class="ph"><img alt="" src="'+IMG[h.img]+'"><span class="stars">'+laurel+'5<small>★</small>'+laurel.replace('class="lf"','class="lf r"')+'</span></div>'+
     '<div class="hbody"><div class="hrow"><span class="htitle"><span class="hname">'+h.name+'</span><span class="area">in '+h.area+'</span></span><span class="rate"><svg class="ic" style="width:17px;height:17px"><use href="#i-star"/></svg>'+h.rate+'<small>('+h.rc+')</small></span></div>'+
     '<div class="amen">'+amen(h.amen)+'</div>'+
-    '<div class="hprice"><span class="pl"><b>'+(()=>{const t=inr(h.total)+(h.fc!=='none'?' <em>or less</em>':''); return '<span class="base">'+t+'</span><span class="glow" aria-hidden="true">'+t+'</span>';})()+'</b><span>for 3 Nights · 1 Room</span></span><span class="pt"><b>'+inr(h.total/3)+'</b><span>per night/room, incl. taxes</span></span></div></div></button>').join('')+
+    '<div class="hprice hprice--one"><span class="pn">Per night, per room</span><span class="pv"><b>'+inr(h.total/3)+'</b>'+(h.fc!=='none'?'<em>or less</em>':'')+'</span></div></div></button>').join('')+
     '<div class="endnote">You’ve seen all '+hs.length+' stays</div>';
   $('f-fc').setAttribute('aria-pressed',String(fcOnly));
 }
@@ -979,7 +986,8 @@ $('f-fc').onclick=()=>{ fcOnly=!fcOnly; renderPLP(); $('s-plp').scrollTo({top:0}
 $('list').addEventListener('click',e=>{ const c=e.target.closest('.hcard'); if(c) openHotel(HOTELS.find(h=>h.id===c.dataset.h)); });
 
 let ANIM='A';
-function shineFirst(){
+function shineFirst(){ return; // highlight on the first card's "or less" price is turned off; the card now shows one plain price
+
   const c=$('list').querySelector('.hcard'); if(!c) return; const h=HOTELS.find(x=>x.id===c.dataset.h); if(!h||h.fc==='none') return;
   const b=c.querySelector('.hprice .pl b'); b.classList.remove('shine'); void b.offsetWidth;
   clearTimeout(shineFirst.t1); clearTimeout(shineFirst.t2); const sp=$('spot'); sp.classList.remove('on'); $('list').classList.remove('focus');
