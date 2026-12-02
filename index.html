@@ -678,9 +678,9 @@ html.flow-open,html.flow-open body{overflow:hidden}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Track-a-booking journey (Upload booking → Review booking → Price tracking) is paused for now.
+// Track-a-booking journey (Upload booking → Review booking → Price tracking). Set to false to pause it.
 // The "Add your booking" sheet still opens; set this back to true to switch the rest of the journey on again.
-const TRACK_FLOW_ENABLED = false;
+const TRACK_FLOW_ENABLED = true;
 const state = { tab: "explore", tracking: "none", sheet: null };
 const drops = [
   { name: "Taj Fort Aguada Resort", meta: "Goa · 12–15 Dec · 2 guests", rating: "4.7", reviews: "(8k)", drop: "₹2,100", price: "₹11,900", ph: ["img-1","img-8","img-4"] },
