@@ -343,13 +343,8 @@ html.review-lock .rv-foot{position:absolute;left:0;right:0;transform:none;width:
 .rv-foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:80px;background:linear-gradient(rgba(250,250,249,0),var(--color-bg-page));pointer-events:none}
 .rv-foot .btn{height:54px;background:var(--color-bg-disabled);color:var(--color-text-tertiary);cursor:not-allowed;transition:background-color .4s ease,color .4s ease}
 .is-done .rv-foot .btn{background:var(--color-bg-cta);color:#fff;cursor:pointer}
-.rv-foot__alt{font:700 14px/20px var(--font-body);color:var(--color-text-strong);min-height:36px}
-/* When reading is done the footer grows upward to reveal the secondary link (0fr → 1fr row), while the CTA fades to black */
-.rv-foot__more{display:grid;grid-template-rows:0fr;width:100%;margin-top:-12px;opacity:0;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),margin-top .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease,visibility 0s linear .5s}
-.rv-foot__more > div{min-height:0;overflow:hidden;display:flex;justify-content:center}
-.is-done .rv-foot__more{grid-template-rows:1fr;margin-top:0;opacity:1;visibility:visible;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1),margin-top .5s cubic-bezier(.2,.8,.2,1),opacity .35s ease .15s,visibility 0s}
 html.on-review .toast{bottom:auto;top:calc(var(--safe-top) + 16px)}
-@media (prefers-reduced-motion:reduce){.shim,.rv-reading img,.rv-slot.in > .rv-slot__val,.is-done .rv-later{animation:none}.rv-foot__more,.is-done .rv-foot__more,.rv-foot .btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.shim,.rv-reading img,.rv-slot.in > .rv-slot__val,.is-done .rv-later{animation:none}.rv-foot .btn{transition:none}}
 
 /* Price tracking · 1 Initiating (shown after "Looks right, start tracking" while we match the hotel to Onto inventory) */
 :root{ --color-bg-category-purple:#b457bd; --color-bg-neutral-subtle:#f1f1f0; }
@@ -526,7 +521,6 @@ html.flow-open,html.flow-open body{overflow:hidden}
     <div class="rv" id="review-body"></div>
     <footer class="rv-foot">
       <button class="btn" id="rv-cta" data-action="review-confirm" disabled>Start tracking</button>
-      <div class="rv-foot__more"><div><button class="rv-foot__alt press" data-action="upload">Wrong details? Upload another voucher</button></div></div>
     </footer>
   </main>
 
@@ -732,7 +726,7 @@ function render(){
       <div class="entry__top"><span class="stack" aria-hidden="true"><i class="img-1"></i><i class="img-5"></i></span>
         <h2 class="entry__title" id="entry-title">Booked elsewhere? <span>Track it for price drops</span></h2></div>
       <ol class="steps"><li><b>Upload</b> your booking</li><li>We <b>track the price daily</b>, free</li><li><b>Rebook with us for less</b> if it drops</li></ol>
-      <button class="btn btn--primary press" data-action="upload">Upload booking</button>
+      <button class="btn btn--primary press" data-action="upload">Start tracking</button>
     </section>`;
   } else if (state.tracking === "reading") {
     slot.innerHTML = `<section class="section"><div class="section__head"><h2 class="section__title">Track &amp; switch</h2></div>
