@@ -451,8 +451,14 @@ html.flow-open,html.flow-open body{overflow:hidden}
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-XDX0F3ELX0');
+  gtag('config', 'G-XDX0F3ELX0', { send_page_view: false });   // screens send their own views below
   function track(name, params){ try { gtag('event', name, params || {}); } catch (e) {} }
+  // It's one page, so each screen is logged as a virtual page view (/onto-mobile/home, /onto-mobile/pdp, …)
+  let lastScreen = null;
+  function screenView(slug, title){
+    if (slug === lastScreen) return; lastScreen = slug;
+    try { gtag('event', 'page_view', { page_title: title || slug, page_location: location.origin + '/onto-mobile/' + slug }); } catch (e) {}
+  }
 </script>
 </head>
 <body>
@@ -727,7 +733,10 @@ function trackedCard(extra=""){
   </div>`;
 }
 
+const SCREEN = { explore: ['home', 'Home'], review: ['review-booking', 'Review booking'], tracking: ['price-tracking', 'Price tracking'] };
+function logScreen(){ const sv = SCREEN[state.tab] || [state.tab, state.tab]; screenView(sv[0], sv[1]); }
 function render(){
+  if (!flowFrame) logScreen();
   // Explore: entry card or tracking section
   const slot = $("#tracking-slot");
   if (state.tracking === "none") {
@@ -985,6 +994,7 @@ function openFlow(){
 function closeFlow(){
   const f = flowFrame; if (!f) return; flowFrame = null;
   f.classList.remove("open"); document.documentElement.classList.remove("flow-open");
+  logScreen();   // the screen they land back on
   f.addEventListener("transitionend", () => f.remove(), { once: true });
   setTimeout(() => f.remove(), 600);
 }

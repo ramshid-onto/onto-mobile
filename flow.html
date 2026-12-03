@@ -952,7 +952,9 @@ const screens=['s-plp','s-hotel','s-co','s-done'];
 let cur='s-plp';
 // Analytics: forward to the parent page’s GA4 (no-op when opened on its own)
 function track(n,p){ try{ const t=(window.parent!==window&&window.parent.track)||window.track; if(t&&t!==track) t(n,p); }catch(e){} }
+const SCREEN_VIEW={'s-plp':['plp','Search results (PLP)'],'s-hotel':['pdp','Hotel (PDP)'],'s-co':['checkout','Confirm & book'],'s-done':['booked','Booking done']};
 function go(to){
+  try{ const sv=SCREEN_VIEW[to]; if(sv&&window.parent!==window&&window.parent.screenView) window.parent.screenView(sv[0],sv[1]); }catch(e){}
   if(to==='s-co') track('checkout_view',{hotel:hotel&&hotel.name});
   const fi=screens.indexOf(cur), ti=screens.indexOf(to);
   screens.forEach((s,i)=>{ const el=$(s); el.classList.toggle('off-l',i<ti); el.classList.toggle('off-r',i>ti); });
