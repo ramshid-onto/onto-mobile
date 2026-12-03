@@ -342,9 +342,66 @@ html.review-lock #screen-review{height:100%;overflow:hidden;touch-action:none}
 html.review-lock .rv-foot{position:absolute;left:0;right:0;transform:none;width:auto;max-width:none}
 .rv-foot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:80px;background:linear-gradient(rgba(250,250,249,0),var(--color-bg-page));pointer-events:none}
 .rv-foot .btn{height:54px;background:var(--color-bg-disabled);color:var(--color-text-tertiary);cursor:not-allowed;transition:background-color .4s ease,color .4s ease}
-.is-done .rv-foot .btn{background:var(--color-bg-cta);color:#fff;cursor:pointer}
+.rv-foot .btn:not(:disabled){background:var(--color-bg-cta);color:#fff;cursor:pointer}
+/* Hotel card sits in a tray: grey while reading, green with the eligibility strip once done */
+.rv-hotelwrap{display:flex;flex-direction:column;border-radius:16px;background:#f0f0ee;transition:background-color .4s ease}
+.is-done .rv-hotelwrap{background:#e7f4ee}
+.rv-elig{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.rv-elig > div{min-height:0;overflow:hidden}
+.is-done .rv-elig{grid-template-rows:1fr}
+.rv-elig__in{display:flex;gap:10px;align-items:center;padding:12px 16px}
+.rv-elig__in img{flex:none}
+.rv-elig__t{font:700 14px/20px var(--font-body);color:var(--color-icon-brand)}
+.rv-elig__s{font:500 12px/16px var(--font-body);color:var(--color-text-strong)}
+.rv-edit{font:700 14px/20px var(--font-body);color:var(--color-icon-brand)}
+.rv-edit--wait{color:var(--color-text-tertiary);opacity:.45;pointer-events:none}
+.is-done .rv-edit--wait{visibility:hidden}
+.rv-intro{font:500 14px/20px var(--font-body);color:var(--color-text-tertiary)}
+.rv-headgrp{display:flex;flex-direction:column;gap:8px}
+.rv-missing{display:flex;align-items:center;gap:8px;font:700 14px/20px var(--font-body);color:#b9782c}
+.rv-missing svg{flex:none}
+.rv-missing{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#screen-review:not(.is-partial.is-done) .rv-intro{display:none}
+.rv-in{animation:rv-in .4s ease-out both}
+/* Form fields for details we couldn't read */
+.rv-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rv-pair{display:flex;gap:12px}
+.rv-pair > *{flex:1}
+.rv-box{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:14px;border:1px solid #e0e0e0;border-radius:12px;background:#fff;font:500 16px/22px var(--font-body);color:var(--color-text-strong);text-align:left;transition:border-color .15s}
+.rv-box--pick{padding-right:12px;cursor:pointer}
+.rv-box__val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-box__val.is-ph{color:var(--color-text-tertiary)}
+.rv-box img{flex:none}
+.rv-box input:not(.rv-box__overlay){flex:1;min-width:0;padding:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.rv-box input::placeholder{color:var(--color-text-tertiary);opacity:1}
+.rv-box:focus-within{border-color:var(--color-bg-cta)}
+.rv-box__overlay{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.rv-box--price b{font:700 16px/22px var(--font-body)}
+.rv-box.is-err{border-color:#d92d20}
+.rv-help{font:500 12px/16px var(--font-body);color:var(--color-text-tertiary)}
+.rv-help.is-err{color:#d92d20}
+.rv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.rv-chip{padding:8px 14px;border:1px solid #e0e0e0;border-radius:18px;background:#fff;font:500 14px/20px var(--font-body);color:var(--color-text-strong);transition:border-color .15s,box-shadow .15s,background-color .15s}
+.rv-chip[aria-pressed="true"]{border-color:var(--color-bg-cta);box-shadow:inset 0 0 0 1px var(--color-bg-cta);background:#f5f5f4}
+/* Sheet · Guests and rooms */
+#sheet-guests{padding:12px 20px calc(34px + var(--safe-bottom))}
+#sheet-guests .sheet__grab{width:36px;height:4px;border-radius:2px;background:#dedede;margin:0 auto 20px}
+#sheet-guests h2{font:800 20px/26px var(--font-display);letter-spacing:-.1px}
+.gs-sub{margin-top:4px;font:500 14px/20px var(--font-body);color:var(--color-text-tertiary)}
+.gs-steps{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.gs-row{display:flex;align-items:center;gap:12px}
+.gs-row__t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gs-row__t b{font:700 16px/22px var(--font-body);color:var(--color-text-strong)}
+.gs-row__t span{font:500 12px/16px var(--font-body);color:var(--color-text-tertiary)}
+.gs-btn{flex:none;display:grid;place-items:center;width:32px;height:32px;border:1px solid #e0e0e0;border-radius:16px;background:#fff}
+.gs-btn:disabled{opacity:.35;cursor:default}
+.gs-n{flex:none;width:24px;text-align:center;font:700 16px/22px var(--font-body);color:var(--color-text-strong)}
+.gs-div{height:1px;background:#e0e0e0;margin-top:20px}
+.gs-ages{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.gs-ages[hidden]{display:none}
+#gs-done{height:54px;margin-top:20px;background:var(--color-bg-cta)}
 html.on-review .toast{bottom:auto;top:calc(var(--safe-top) + 16px)}
-@media (prefers-reduced-motion:reduce){.shim,.rv-reading img,.rv-slot.in > .rv-slot__val,.is-done .rv-later{animation:none}.rv-foot .btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.shim,.rv-reading img,.rv-slot.in > .rv-slot__val,.is-done .rv-later,.rv-in{animation:none}.rv-hotelwrap,.rv-elig{transition:none}.rv-foot .btn{transition:none}}
 
 /* Price tracking · 1 Initiating (shown after "Looks right, start tracking" while we match the hotel to Onto inventory) */
 :root{ --color-bg-category-purple:#b457bd; --color-bg-neutral-subtle:#f1f1f0; }
@@ -370,7 +427,110 @@ html.on-review .toast{bottom:auto;top:calc(var(--safe-top) + 16px)}
 .trk-card__head{display:flex;justify-content:space-between;align-items:center}
 .trk-card__head h2{font:800 18px/24px var(--font-display)}
 .trk-card__head p{font:500 12px/16px var(--font-body);color:var(--color-text-tertiary);margin-top:2px}
-.trk-live{padding:2px 5px;border-radius:5px;background:var(--color-bg-inverse);color:var(--color-bg-page);font:700 10px/14px var(--font-body);letter-spacing:.2px}
+.trk-live{padding:2px 5px;border-radius:5px;background:rgba(17,24,39,.8);color:#fff;font:700 10px/14px var(--font-body);letter-spacing:.5px}
+.trk-card__head{align-items:flex-start}
+.trk-card__head p{margin-top:4px}
+/* Setting-up steps: done (check + green connector) → in progress (spinner) */
+.trk-prog{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
+.trk-pstep{display:flex;gap:12px;align-items:stretch}
+.trk-pstep__ind{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+.trk-pstep__ind i{flex:1;width:2px;border-radius:1px;background:var(--color-icon-brand)}
+.trk-pstep > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.trk-pstep.is-done > div{padding-bottom:18px}
+.trk-pstep b{font:500 16px/22px var(--font-body);color:var(--color-text-strong)}
+.trk-pstep.is-now b{font-weight:700;color:var(--color-text-primary)}
+.trk-pstep p{font:500 12px/16px var(--font-body);color:var(--color-text-tertiary)}
+.trk-spin{animation:rv-spin .9s linear infinite}
+.trk-live.is-warn{background:#cc780d}
+/* Live price card (after the room is picked) */
+.trk-card[hidden]{display:none}
+.trk-card--live{gap:0;border-radius:24px;border:0;box-shadow:0 6px 5.5px rgba(0,0,0,.07),0 1.8px 1.66px rgba(0,0,0,.05),0 .75px .69px rgba(0,0,0,.04),0 .27px .25px rgba(0,0,0,.02);animation:rv-in .45s ease-out both}
+.trk-for{opacity:.6;color:var(--color-text-strong)!important}
+.trk-for b{font-weight:700}
+.trk-live--on{background:var(--color-icon-brand);color:#fafaf9}
+.lv-chart{position:relative;height:112px;margin-top:48px}
+.lv-line{position:relative;width:56px;height:21px}
+.lv-line__path{position:absolute;left:0;top:-2px}
+.lv-line__dot{position:absolute;left:20px;top:16.5px;width:10px;height:10px;border-radius:50%;background:var(--color-icon-brand)}   /* plain dot — the pulse replaces the grey halo */
+/* Live "today" dot: a soft green ring keeps pulsing out from it */
+.lv-pulse{position:absolute;left:15px;top:11.5px;width:20px;height:20px;border-radius:50%;background:var(--color-icon-brand);opacity:0;animation:lv-pulse 1.8s cubic-bezier(.2,.6,.3,1) infinite}
+#trk-live.is-checking .lv-pulse{animation:none}
+#trk-live.is-drawing .lv-pulse{animation-delay:.95s}
+@keyframes lv-pulse{0%{transform:scale(.5);opacity:.45}80%,100%{transform:scale(2.2);opacity:0}}
+.lv-pin{position:absolute;left:0;top:31px;width:56px;display:flex;flex-direction:column;align-items:flex-start}
+.lv-pin img{display:block}
+.lv-pin span{width:56px;padding:2px 4px;border:1px solid #ddd;border-radius:6px;text-align:center;font:500 12px/16px var(--font-body);color:var(--color-text-secondary);white-space:nowrap}
+.lv-axis{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:8px}
+.lv-axis img{width:100%;height:1px}
+.lv-axis div{display:flex;justify-content:space-between;width:100%;font:700 11px/normal var(--font-body);color:var(--color-text-tertiary)}
+.lv-prices{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.lv-prices p{font:500 12px/normal var(--font-body);color:var(--color-text-tertiary)}
+.lv-prices b{display:block;margin-top:4px;font:700 18px/normal var(--font-body);color:var(--color-text-primary)}
+.lv-prices b small{font-size:12px;color:var(--color-text-tertiary)}
+.lv-prices__end{position:relative;text-align:right}
+/* Painting the chart (first time only): ~1.2s checking → line draws → dot + marker → Onto price and saving land */
+.lv-wait{display:none;position:absolute;inset:0;align-items:center;justify-content:center}
+.lv-wait__band{position:absolute;left:0;right:0;top:50%;height:44px;margin-top:-22px;border-radius:10px;opacity:.55}
+.lv-wait__txt{position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:8px;background:var(--color-bg-neutral-subtle);font:500 12px/16px var(--font-body);color:var(--color-text-strong)}
+.lv-wait__txt img{animation:rv-spin .9s linear infinite}
+.lv-pshim{display:none;position:absolute;right:0;bottom:3px;width:120px;height:18px}
+#trk-live.is-checking .lv-wait{display:flex}
+#trk-live.is-checking .lv-line,#trk-live.is-checking .lv-pin{visibility:hidden}
+#trk-live.is-checking .lv-onto,#trk-live.is-drawing .lv-onto{visibility:hidden}
+#trk-live.is-checking .lv-pshim,#trk-live.is-drawing .lv-pshim{display:block}
+#trk-live.is-checking .lv-save,#trk-live.is-drawing .lv-save{opacity:0}
+#trk-live.is-drawing .lv-line__path{animation:lv-draw .7s cubic-bezier(.4,0,.2,1) both}
+#trk-live.is-drawing .lv-line__dot{animation:lv-pop .35s cubic-bezier(.2,1.4,.4,1) .6s both}
+#trk-live.is-drawing .lv-pin{animation:lv-drop .4s cubic-bezier(.2,.8,.2,1) .8s both}
+#trk-live.is-filled .lv-onto,#trk-live.is-filled .lv-save{animation:rv-in .4s ease-out both}
+#trk-live.is-filled .lv-save{animation-delay:.2s}
+@keyframes lv-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes lv-pop{from{transform:scale(0);opacity:0}to{transform:none;opacity:1}}
+@keyframes lv-drop{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#trk-live .lv-line__path,#trk-live .lv-line__dot,#trk-live .lv-pin,#trk-live .lv-onto,#trk-live .lv-save,.lv-wait__txt img,.lv-pulse{animation:none!important}}
+/* Sticky "Book on Onto" footer — only once tracking is live */
+.trk-foot{display:none;position:fixed;left:50%;bottom:0;z-index:20;transform:translateX(-50%);width:100%;max-width:430px;padding:20px 16px calc(20px + var(--safe-bottom));background:linear-gradient(rgba(229,231,240,0),rgba(229,231,240,.2) 37%);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px)}
+#screen-tracking.show-foot .trk-foot{display:block;animation:trk-foot-in .45s cubic-bezier(.2,.8,.2,1) both}
+#screen-tracking.show-foot .trk-body{padding-bottom:calc(40px + 120px + var(--safe-bottom))}
+@keyframes trk-foot-in{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+.trk-foot__card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:.8px solid var(--color-border-card);border-radius:20px;background:#fff;box-shadow:0 11.6px 4.5px rgba(30,35,45,.07),0 4.6px 1.8px rgba(30,35,45,.05)}
+.trk-foot__save{display:flex;flex-direction:column;gap:6px;white-space:nowrap}
+.trk-foot__save b{font:700 16px/16px var(--font-body);color:var(--color-icon-brand)}
+.trk-foot__save span{font:700 12px/16px var(--font-body);color:var(--color-text-tertiary)}
+.trk-foot__btn{flex:none;height:48px;padding:0 20px;border-radius:12px;background:var(--color-icon-brand);color:#fafaf9;font:700 14px/16px var(--font-body)}
+@media (prefers-reduced-motion:reduce){#screen-tracking.show-foot .trk-foot{animation:none}}
+.lv-save{margin-top:5px;text-align:right;font:700 12px/16px var(--font-body);color:var(--color-icon-brand)}
+/* Sheet · Select room (opened from "Choose your room") */
+#sheet-room{padding:0 16px calc(40px + var(--safe-bottom))}
+.sr-head{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 16px;margin:0 -16px;background:var(--color-bg-surface)}
+.sr-grab{width:36px;height:5px;margin-bottom:8px;border-radius:999px;background:#e3e3e3}
+.sr-head h2{margin-top:-12px;font:800 24px/normal var(--font-display);letter-spacing:-.24px;color:var(--color-text-primary)}
+.sr-head p{margin-top:-8px;font:500 12px/normal var(--font-body);letter-spacing:-.24px;color:var(--color-text-tertiary)}
+.sr-list{display:flex;flex-direction:column;gap:12px}
+.sr-card{display:flex;flex-direction:column;gap:12px;width:100%;padding:12px;border:1px solid rgba(128,128,128,.3);border-radius:24px;background:#fff;text-align:left;transition:border-color .15s,box-shadow .15s}
+.sr-card[aria-checked="true"]{border-color:var(--color-bg-cta);box-shadow:inset 0 0 0 1px var(--color-bg-cta)}
+.sr-photo{display:block;width:100%;position:relative;height:193px;border-radius:14px;overflow:hidden;background:var(--color-bg-subtle)}
+.sr-photo > img:first-child{width:100%;height:100%;object-fit:cover;display:block}
+.sr-dots{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);filter:drop-shadow(0 0 6px rgba(0,0,0,.2))}
+.sr-tick{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:-1px 4px 9px rgba(0,0,0,.15);transition:background-color .15s}
+.sr-tick svg{display:none}
+.sr-card[aria-checked="true"] .sr-tick{background:var(--color-icon-brand)}
+.sr-card[aria-checked="true"] .sr-tick img{display:none}
+.sr-card[aria-checked="true"] .sr-tick svg{display:block}
+.sr-info{display:flex;flex-direction:column;gap:6px}
+.sr-info b{font:700 18px/1.1 var(--font-body);color:var(--color-text-primary)}
+.sr-info span{font:500 14px/normal var(--font-body);color:var(--color-text-tertiary)}
+.sr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sr-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid rgba(0,0,0,.12);border-radius:8px;font:500 12px/normal var(--font-body);color:var(--color-text-strong)}
+.trk-pstep.is-warn p{color:#cc780d}
+.trk-pstep > .trk-pstep__body{gap:12px}
+.trk-pstep__body > div{display:flex;flex-direction:column;gap:2px}
+.trk-choose{align-self:flex-start;padding:10px 16px;border-radius:10px;background:var(--color-bg-cta);color:#fff;font:700 14px/20px var(--font-body)}
+#trk-match.is-warn{animation:rv-in .4s ease-out both}
+.trk-strip.trk-strip--fc{justify-content:flex-start;gap:8px;padding:10px 16px;background:#e7f4ee;font:700 12px/16px var(--font-body);color:var(--color-icon-brand);white-space:normal}
+.trk-strip.trk-strip--fc img{flex:none}
+.trk-stop{padding-top:4px;text-align:center;font:500 14px/20px var(--font-body);color:var(--color-text-tertiary)}
+.trk-stop button{font:700 14px/20px var(--font-body);color:var(--color-text-strong)}
 .trk-chart{position:relative;height:150px}
 .trk-chart > *{position:absolute}
 .trk-chart__paid{left:0;top:54px;width:8px;height:2px;background:var(--color-icon-brand)}
@@ -395,6 +555,9 @@ html.on-review .toast{bottom:auto;top:calc(var(--safe-top) + 16px)}
 .trk-notif__row b{display:block;font:700 16px/22px var(--font-body);color:var(--color-text-primary)}
 .trk-notif__row p,.trk-step p,.trk-help p{font:500 14px/20px var(--font-body);color:var(--color-text-tertiary);margin-top:2px}
 .trk-turnon{align-self:flex-start;margin-left:52px;padding:8px 20px;border-radius:10px;background:var(--color-bg-cta);color:#fff;font:700 16px/22px var(--font-body)}
+.trk-notif{overflow:hidden;transition:height .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease,margin .3s cubic-bezier(.2,.8,.2,1),padding .3s cubic-bezier(.2,.8,.2,1)}
+.trk-notif.is-going{height:0!important;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:-32px;border-width:0}
+.trk-notif[hidden]{display:none}
 .trk-turnon:disabled{background:var(--color-bg-brand-subtle);color:var(--color-icon-brand);cursor:default}
 .trk-res{border-radius:16px;background:var(--color-bg-neutral-subtle);overflow:hidden}
 .trk-room{display:flex;gap:14px;align-items:center}
@@ -426,7 +589,7 @@ html.on-review .toast{bottom:auto;top:calc(var(--safe-top) + 16px)}
 .trk-support{display:flex;flex-direction:column;gap:16px}
 .trk-help p{margin-top:6px}
 .trk-ghost{align-self:flex-start;padding:12px 16px;border:1px solid var(--color-border-subtle);border-radius:12px;background:var(--color-bg-surface);font:700 16px/22px var(--font-body);color:var(--color-text-strong)}
-@media (prefers-reduced-motion:reduce){.trk-pill img{animation:none}}
+@media (prefers-reduced-motion:reduce){.trk-pill img,.trk-spin{animation:none}}
 
 /* Search → checkout flow (flow.html) slides in over the whole app */
 iframe.flow{position:fixed;inset:0;z-index:60;width:100%;height:100%;border:0;background:var(--color-bg-muted);transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1)}
@@ -553,23 +716,27 @@ html.flow-open,html.flow-open body{overflow:hidden}
         <div class="trk-date trk-date--end"><b>Sun, 14 Sep</b><span>Till 11:00 am</span></div>
       </div>
       <div class="trk-wrap">
-        <section class="trk-card" aria-label="Price tracking">
-          <div class="trk-card__head"><div><h2>Price tracking</h2><p>for your Deluxe King room</p></div><span class="trk-live">Initiating</span></div>
-          <div class="trk-chart" aria-hidden="true">
-            <i class="trk-chart__paid"></i>
-            <img class="trk-chart__pending" src="assets/chart-pending-line.svg" height="2" alt="">
-            <img class="trk-chart__point" src="assets/chart-paid-point.svg" width="12" height="12" alt="">
-            <i class="trk-chart__stem"></i>
-            <span class="trk-chart__chip">You paid ₹43,625</span>
-            <i class="trk-chart__axis"></i>
-            <span class="trk-chart__lbl" style="left:0">Today</span>
-            <span class="trk-chart__lbl" style="right:0">29 Sep · last day to switch</span>
-          </div>
-          <div class="trk-price">
-            <div><p>You paid on MakeMyTrip</p><b>₹43,625</b></div>
-            <span class="trk-pill" role="status"><img src="assets/spinner-small.svg" width="12" height="12" alt="">Checking prices</span>
-          </div>
+        <section class="trk-card" id="trk-setup" aria-label="Price tracking">
+          <div class="trk-card__head"><div><h2>Price tracking</h2><p>You paid ₹43,625 · on MakeMyTrip</p></div><span class="trk-live" id="trk-tag">SETTING UP</span></div>
+          <ol class="trk-prog" role="list">
+            <li class="trk-pstep is-done"><span class="trk-pstep__ind"><img src="assets/trk-check-20.svg" width="20" height="20" alt="Done"><i></i></span>
+              <div><b>Voucher read</b><p id="trk-read-sub">The Fig House · 12–14 Sep · 2 adults, 1 kid</p></div></li>
+            <li class="trk-pstep is-now" id="trk-match" role="status"></li>
+          </ol>
         </section>
+        <section class="trk-card trk-card--live" id="trk-live" aria-label="Price tracking" hidden>
+          <div class="trk-card__head"><div><h2>Price tracking</h2><p class="trk-for">for your <b id="trk-live-room">Deluxe King</b> room</p></div><span class="trk-live trk-live--on">LIVE</span></div>
+          <div class="lv-chart" aria-hidden="true">
+            <div class="lv-line"><img class="lv-line__path" src="assets/live-price-line.svg" width="24" height="25" alt=""><i class="lv-pulse"></i><i class="lv-line__dot"></i></div>
+            <div class="lv-pin"><img src="assets/live-stem.svg" width="52" height="57" alt=""><span>₹41,205</span></div>
+            <div class="lv-wait"><span class="shim lv-wait__band"></span><span class="lv-wait__txt"><img src="assets/spinner-small.svg" width="12" height="12" alt="">Checking today’s price on Onto…</span></div>
+          </div>
+          <div class="lv-axis" aria-hidden="true"><img src="assets/live-axis.svg" width="328" height="1" alt=""><div><span>Today</span><span>8 Sep</span></div></div>
+          <div class="lv-prices">
+            <div><p>You paid</p><b>₹43,625</b></div>
+            <div class="lv-prices__end"><p>Onto price</p><b class="lv-onto">₹41,205 <small>or less</small></b><span class="shim lv-pshim"></span></div>
+          </div>
+          <p class="lv-save">₹2,420 lower</p>
       </div>
     </header>
     <div class="trk-body">
@@ -579,20 +746,9 @@ html.flow-open,html.flow-open body{overflow:hidden}
       </section>
       <section class="trk-sec"><h2>Reservation details</h2>
         <div class="trk-res">
-          <div class="trk-box trk-room"><span class="trk-room__icon" aria-hidden="true" data-icon="hotel"></span><div><b>Deluxe King <small>× 2</small></b><p>1 King bed · Breakfast</p></div></div>
-          <div class="trk-strip"><span>MakeMyTrip ID: NH7021934582</span><button data-action="view-voucher">View voucher</button></div>
+          <div class="trk-box trk-room"><span class="trk-room__icon" aria-hidden="true" data-icon="hotel"></span><div><b id="trk-room-name">Deluxe King <small>× 2</small></b><p id="trk-room-sub">1 King bed · Breakfast</p></div></div>
+          <div class="trk-strip trk-strip--fc"><img src="assets/trk-check-16.svg" width="16" height="16" alt="">Free cancellation till Mon, 29 Sep</div>
         </div>
-      </section>
-      <section class="trk-sec"><h2>Cancellation</h2>
-        <div class="trk-box trk-cancel">
-          <div class="trk-bar" aria-hidden="true"><i class="trk-bar__free"></i><i class="trk-bar__non"></i><img src="assets/timeline-today.svg" width="14" height="14" alt=""></div>
-          <div class="trk-bar__lbls" aria-hidden="true"><span>Today</span><span class="mid">29 Sep</span><span class="end">Check-in</span></div>
-          <div class="rv-div"></div>
-          <p class="trk-note">Free to cancel on MakeMyTrip till 29 Sep. Tracking stops after this date.</p>
-        </div>
-      </section>
-      <section class="trk-sec"><h2>Address</h2>
-        <div class="trk-box trk-addr"><p>Chapora Road, next to Thalasaa, Vady, Anjuna, Siolim, Goa 403517</p><button class="trk-nav-btn press" data-action="navigate" aria-label="Get directions"><img src="assets/icon-navigate.svg" width="20" height="20" alt=""></button></div>
       </section>
       <section class="trk-sec"><h2>How switching works</h2>
         <ol class="trk-box trk-steps" style="margin:0;list-style:none">
@@ -601,16 +757,14 @@ html.flow-open,html.flow-open body{overflow:hidden}
           <li class="trk-step"><span>3</span><div><b>Switch in two steps</b><p>Book on Onto at the lower price, then cancel on MakeMyTrip for free.</p></div></li>
         </ol>
       </section>
-      <section class="trk-sec"><h2>Support</h2>
-        <div class="trk-box trk-support">
-          <div class="trk-help"><b>Need help with tracking?</b><p>Our team can help with switching, missing details or price questions.</p></div>
-          <button class="trk-ghost press" data-action="support">Contact support</button>
-          <div class="rv-div"></div>
-          <div class="trk-help"><b>Don’t want to track this?</b><p>Your MakeMyTrip booking stays exactly as it is.</p></div>
-          <button class="trk-ghost press" data-action="stop-tracking">Stop tracking</button>
-        </div>
-      </section>
+      <p class="trk-stop">Not the right booking? <button class="press" data-action="stop-tracking">Stop tracking</button></p>
     </div>
+    <footer class="trk-foot" aria-label="Book on Onto">
+      <div class="trk-foot__card">
+        <div class="trk-foot__save"><b>Save ₹2,420</b><span>12 days left to book</span></div>
+        <button class="trk-foot__btn press" data-action="book-onto">Book on Onto</button>
+      </div>
+    </footer>
   </main>
 
   <nav class="tabbar" aria-label="Primary">
@@ -640,6 +794,21 @@ html.flow-open,html.flow-open body{overflow:hidden}
       <span class="add__text"><b>Send on WhatsApp</b><span>Forward the voucher to us</span></span><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
+</section>
+
+<section class="sheet" id="sheet-guests" role="dialog" aria-modal="true" aria-labelledby="gs-title">
+  <div class="sheet__grab"></div>
+  <h2 id="gs-title">Guests and rooms</h2>
+  <p class="gs-sub">Enter what’s on your voucher, so we price the same stay.</p>
+  <div class="gs-steps" id="gs-steps"></div>
+  <div class="gs-div" id="gs-div" hidden></div>
+  <div class="gs-ages" id="gs-ages" hidden></div>
+  <button class="btn btn--primary press" id="gs-done" data-action="gs-done">Done</button>
+</section>
+
+<section class="sheet" id="sheet-room" role="dialog" aria-modal="true" aria-labelledby="sr-title">
+  <div class="sr-head"><div class="sr-grab"></div><h2 id="sr-title">Select room</h2><p id="sr-sub">You entered: Deluxe King Room · Breakfast</p></div>
+  <div class="sr-list" id="sr-list" role="list"></div>
 </section>
 
 <section class="sheet" id="sheet-how" role="dialog" aria-modal="true" aria-labelledby="how-title">
@@ -823,10 +992,27 @@ document.addEventListener("click", e => {
     case "sample": startTracking(); break;
     case "whatsapp": toast("Sending on WhatsApp isn’t part of this test"); break;
     case "upload-file": track("upload_booking"); if (TRACK_FLOW_ENABLED) openReview(); else toast("Uploading isn’t part of this test"); break;
-    case "review-confirm": track("review_start_tracking"); stopReview(); state.tracking = "active"; state.justAdded = true; openTracking(); break;
+    case "rv-autofill": {   // test shortcut: double-tap the amber line to fill the whole form
+      const now = Date.now(); if (now - (rvAutofillTap || 0) < 400) { rvAutofillTap = 0; autofillReview(); } else rvAutofillTap = now; break;
+    }
+    case "rv-guests": openGuests(); break;
+    case "gs-step": stepGuests(a.dataset.k, Number(a.dataset.d)); break;
+    case "gs-done": doneGuests(); break;
+    case "rv-meal": rvForm.meal = a.dataset.m; document.querySelectorAll("#review-body .rv-chip").forEach(c => c.setAttribute("aria-pressed", String(c === a))); rvCheck(); break;
+    case "rv-price-edit": { const pc = $("#rv-pricecard"); pc.innerHTML = priceFieldHTML("43,625"); rvForm.price = "43625"; rvForm.priceEdit = true; const i = $("#rv-price"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); break; }
+    case "choose-room": track("choose_room_tap"); openRoomPicker(); break;
+    case "book-onto": track("book_on_onto_tap"); toast("Booking on Onto isn’t part of this test yet"); break;
+    case "sr-pick": pickRoom(Number(a.dataset.i), a); break;
+    case "review-confirm": if (a.disabled) break; state.trkMatch = null; state.trkRoom = null; state.trkPainted = false; track("review_start_tracking"); stopReview(); state.tracking = "active"; state.justAdded = true; openTracking(); break;
     case "open-tracking": exploreScroll = window.scrollY; openTracking(); break;
     case "tracking-back": state.tab = "explore"; render(); window.scrollTo(0, 0); break;
-    case "alerts-on": a.disabled = true; a.textContent = "Alerts on"; toast("We’ll alert you when the price drops"); break;
+    case "alerts-on": {   // once alerts are on, the prompt folds away (and stays gone)
+      state.alertsOn = true; track("alerts_on");
+      const box = a.closest(".trk-notif");
+      box.style.height = box.offsetHeight + "px"; void box.offsetHeight; box.classList.add("is-going");
+      setTimeout(() => { box.hidden = true; box.classList.remove("is-going"); box.style.height = ""; }, 320);
+      toast("We’ll alert you when the price drops"); break;
+    }
     case "view-voucher": toast("Viewing the voucher isn’t part of this test"); break;
     case "navigate": toast("Directions aren’t part of this test"); break;
     case "support": toast("Contacting support isn’t part of this test"); break;
@@ -919,21 +1105,35 @@ const rowSlot = (n, value, sub) => slot(n,
   `<p class="rv-value">${value}</p>${sub ? `<p class="rv-sub">${sub}</p>` : ""}`,
   sub ? "4px 0 8px" : "4px 0 2px");
 const dateSlot = (n, value, sub) => slot(n, shim("92px",16) + shim("64px",10), `<p class="rv-value">${value}</p><p class="rv-sub">${sub}</p>`, "4px 0");
+// Two outcomes after reading: "full" (everything read) or "partial" (hotel found, stay details to type in).
+// "partial" is the default; add ?review=full to see the everything-read version.
+const REVIEW_PIN = new URLSearchParams(location.search).get("review");
+let reviewMode = "partial";
+let rvForm = null;
+const CHEVRON = `<img src="assets/rv-chevron.svg" width="18" height="18" alt="">`;
 function renderReview(){
+  reviewMode = REVIEW_PIN === "full" ? "full" : "partial";
+  rvForm = { ci: "", co: "", rooms: 1, adults: 2, children: 0, ages: [], guests: false, room: "", meal: "", price: "" };
+  const partial = reviewMode === "partial";
   $("#review-body").innerHTML = `
     <div class="rv-head">
       <h2 class="rv-title">Your booking</h2>
       <p class="rv-reading" role="status"><img src="assets/spinner.svg" width="20" height="20" alt=""><b>Reading</b><span class="rv-file" title="fig-house-mmt-booking.pdf"><span class="rv-file__name">fig-house-mmt-book</span><span class="rv-file__ext">…pdf</span></span></p>
+      <p class="rv-intro rv-in">We found your hotel. Add your stay details to start tracking.</p>
     </div>
-    <section class="rv-card" aria-label="Hotel">
-      <div class="rv-card__head"><h2>Hotel</h2></div>
-      <div class="rv-hotel">
-        <span class="rv-hotel__icon" aria-hidden="true">${ICON.hotel}</span>
-        <div class="rv-hotel__text">${slot(1, shim("180px",18) + shim("130px",12), `<p class="rv-hotel__src">Booked on: <b>MakeMyTrip</b></p><p class="rv-hotel__name">The Fig House, Goa</p><p class="rv-hotel__area">in Northern Goa</p>`, "15px 0")}</div>
-      </div>
-    </section>
-    <section class="rv-card" aria-label="Your stay">
-      <div class="rv-card__head"><h2>Your stay</h2></div>
+    <div class="rv-hotelwrap">
+      <section class="rv-card" aria-label="Hotel">
+        <div class="rv-card__head"><h2>Hotel</h2></div>
+        <div class="rv-hotel">
+          <span class="rv-hotel__icon" aria-hidden="true">${ICON.hotel}</span>
+          <div class="rv-hotel__text">${slot(1, shim("180px",18) + shim("130px",12), `<p class="rv-hotel__src">Booked on: <b>MakeMyTrip</b></p><p class="rv-hotel__name">The Fig House, Goa</p><p class="rv-hotel__area">in Northern Goa</p>`, "15px 0")}</div>
+        </div>
+      </section>
+      <div class="rv-elig"><div><div class="rv-elig__in"><img src="assets/rv-check-filled.svg" width="20" height="20" alt="">
+        <div><p class="rv-elig__t">Eligible for price tracking</p><p class="rv-elig__s">Free cancellation till Mon, 29 Sep</p></div></div></div></div>
+    </div>
+    <section class="rv-card" id="rv-stay" aria-label="Your stay">
+      <div class="rv-card__head"><h2>Your stay</h2><span class="rv-edit rv-edit--wait" aria-hidden="true">Edit</span></div>
       <div class="rv-dates">
         <div class="rv-date"><p class="rv-label">Check-in</p>${dateSlot(2, "Fri, 12 Sep", "From 2:00 pm")}</div>
         ${slot(2, "", `<span class="rv-nights" aria-label="2 nights">2N</span>`)}
@@ -944,37 +1144,231 @@ function renderReview(){
       <div class="rv-div"></div>
       <div class="rv-row"><p class="rv-label">Guests</p>${rowSlot(4, "2 adults, 1 kid", "2 rooms")}</div>
     </section>
-    <section class="rv-card rv-later" aria-label="Price and cancellation">
-      <div class="rv-card__head"><h2>Price &amp; cancellation</h2></div>
-      <div class="rv-row"><p class="rv-label">You paid</p>${rowSlot(5, "₹43,625", "Incl. taxes &amp; fees · we track against this price")}</div>
-      <div class="rv-div"></div>
-      <div class="rv-row"><p class="rv-label">Free cancellation till</p>${rowSlot(6, "Mon, 29 Sep")}</div>
-      ${slot(6, "", `<span class="rv-tag"><img src="assets/icon-check.svg" width="14" height="14" alt="">Eligible for price tracking</span>`)}
-    </section>`;
-  const sc = $("#screen-review"); sc.classList.remove("is-done"); sc.setAttribute("aria-busy", "true");
+    <section class="rv-card rv-later" id="rv-pricecard" aria-label="Price paid">${partial ? priceFieldHTML("") : priceReadHTML()}</section>`;
+  const sc = $("#screen-review"); sc.classList.remove("is-done"); sc.classList.toggle("is-partial", partial); sc.setAttribute("aria-busy", "true");
   const cta = $("#rv-cta"); cta.disabled = true; cta.textContent = "Start tracking";
 }
+const priceReadHTML = () => `<div class="rv-card__head"><h2>Price paid</h2><button class="rv-edit press" data-action="rv-price-edit">Edit</button></div>
+  <div class="rv-row"><p class="rv-label">You paid</p><p class="rv-value">₹43,625</p><p class="rv-sub">Incl. taxes &amp; fees · we track against this price</p></div>`;
+const priceFieldHTML = v => `<div class="rv-card__head"><h2>Price paid</h2></div>
+  <label class="rv-field"><span class="rv-label">Total price paid</span>
+    <span class="rv-box rv-box--price"><b>₹</b><input id="rv-price" inputmode="numeric" autocomplete="off" placeholder="Enter amount" value="${v}" aria-label="Total price paid in rupees"></span>
+    <span class="rv-help">Incl. taxes &amp; fees, as shown on your voucher</span></label>`;
+const stayFormHTML = () => `<div class="rv-headgrp"><div class="rv-card__head"><h2>Your stay</h2></div>
+    <p class="rv-missing" data-action="rv-autofill"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M8 4.2v4.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="11.6" r="1.05" fill="#fff"/></svg>Add missing details to start tracking</p></div>
+  <div class="rv-pair">
+    ${dateFieldHTML("ci", "Check-in")}
+    ${dateFieldHTML("co", "Check-out")}
+  </div>
+  <div class="rv-field"><span class="rv-label" id="rv-g-l">Guests and rooms</span>
+    <button class="rv-box rv-box--pick" data-action="rv-guests" aria-labelledby="rv-g-l rv-g-v"><span class="rv-box__val is-ph" id="rv-g-v">Add guests</span>${CHEVRON}</button></div>
+  <label class="rv-field"><span class="rv-label">Room name</span>
+    <span class="rv-box"><input id="rv-room" type="text" autocomplete="off" placeholder="e.g. Deluxe King Room"></span>
+    <span class="rv-help">Type it as written on your voucher</span></label>
+  <div class="rv-field"><span class="rv-label" id="rv-m-l">Your meal plan</span>
+    <div class="rv-chips" role="group" aria-labelledby="rv-m-l">${["Room only","Breakfast","Half board","All meals"].map(m => `<button class="rv-chip" data-action="rv-meal" data-m="${m}" aria-pressed="false">${m}</button>`).join("")}</div></div>`;
+const dateFieldHTML = (k, label) => `<label class="rv-field"><span class="rv-label">${label}</span>
+  <span class="rv-box rv-box--pick"><span class="rv-box__val is-ph" id="rv-${k}-v">Select date</span><input class="rv-box__overlay" type="date" id="rv-${k}" aria-label="${label} date"></span></label>`;
+
+const fmtDay = v => { const d = new Date(v + "T00:00"); return d.toLocaleDateString("en-US", { weekday: "short" }) + ", " + d.getDate() + " " + d.toLocaleDateString("en-US", { month: "short" }); };
+const fmtINR = n => n ? Number(n).toLocaleString("en-IN") : "";
+function guestsLabel(f){
+  const g = `${f.adults} adult${f.adults > 1 ? "s" : ""}` + (f.children ? `, ${f.children} kid${f.children > 1 ? "s" : ""}` : "");
+  return `${g} · ${f.rooms} room${f.rooms > 1 ? "s" : ""}`;
+}
+let rvAutofillTap = 0;
+function autofillReview(){
+  const setDate = (k, v) => { const i = $(`#rv-${k}`); i.value = v; i.dispatchEvent(new Event("change", { bubbles: true })); };
+  setDate("ci", "2025-09-12"); setDate("co", "2025-09-14");
+  Object.assign(rvForm, { rooms: 1, adults: 2, children: 1, ages: ["5"], guests: true });
+  const g = $("#rv-g-v"); g.textContent = guestsLabel(rvForm); g.classList.remove("is-ph");
+  const r = $("#rv-room"); r.value = "Deluxe King Room"; rvForm.room = r.value;
+  rvForm.meal = "Breakfast"; document.querySelectorAll("#review-body .rv-chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.m === "Breakfast")));
+  const pr = $("#rv-price"); pr.value = fmtINR("43625"); rvForm.price = "43625";
+  rvCheck();
+}
+function rvCheck(){
+  if (!state.reviewDone) return;
+  const f = rvForm, priced = Number(f.price) > 0;
+  const ok = reviewMode === "partial" ? f.ci && f.co && f.guests && f.room.trim() && f.meal && priced : (!f.priceEdit || priced);
+  $("#rv-cta").disabled = !ok;
+}
+
+// Guests and rooms sheet (steppers + an age picker per child)
+const GS = { rooms: [1, 8, "Rooms", ""], adults: [1, 16, "Adults", "Age 13 and above"], children: [0, 6, "Children", "Age 0 to 12"] };
+let gsDraft = null;
+function openGuests(){
+  gsDraft = { rooms: rvForm.rooms, adults: rvForm.adults, children: rvForm.children, ages: rvForm.ages.slice() };
+  renderGuests(); openSheet("guests");
+}
+function renderGuests(){
+  const d = gsDraft;
+  $("#gs-steps").innerHTML = Object.entries(GS).map(([k, [min, max, t, sub]]) => `<div class="gs-row">
+      <div class="gs-row__t"><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</div>
+      <button class="gs-btn press" data-action="gs-step" data-k="${k}" data-d="-1" aria-label="Fewer ${t.toLowerCase()}" ${d[k] <= min ? "disabled" : ""}><img src="assets/rv-minus.svg" width="14" height="14" alt=""></button>
+      <span class="gs-n" aria-live="polite">${d[k]}</span>
+      <button class="gs-btn press" data-action="gs-step" data-k="${k}" data-d="1" aria-label="More ${t.toLowerCase()}" ${d[k] >= max ? "disabled" : ""}><img src="assets/rv-plus.svg" width="14" height="14" alt=""></button>
+    </div>`).join("");
+  const has = d.children > 0;
+  $("#gs-div").hidden = !has; $("#gs-ages").hidden = !has;
+  $("#gs-ages").innerHTML = Array.from({ length: d.children }, (_, i) => {
+    const a = d.ages[i];
+    return `<label class="rv-field"><span class="rv-label">Child ${i + 1} age</span>
+      <span class="rv-box rv-box--pick"><span class="rv-box__val ${a === undefined || a === "" ? "is-ph" : ""}">${a === undefined || a === "" ? "Select age" : (a == 0 ? "Under 1" : a + (a == 1 ? " year" : " years"))}</span>${CHEVRON}
+        <select class="rv-box__overlay gs-age" data-i="${i}" aria-label="Child ${i + 1} age"><option value="" ${a === undefined || a === "" ? "selected" : ""} disabled>Select age</option>${Array.from({ length: 13 }, (_, n) => `<option value="${n}" ${String(a) === String(n) ? "selected" : ""}>${n ? n + (n == 1 ? " year" : " years") : "Under 1"}</option>`).join("")}</select></span>
+      ${i === d.children - 1 ? `<span class="rv-help" id="gs-help">Hotels price children by age</span>` : ""}</label>`;
+  }).join("");
+}
+function stepGuests(k, dir){
+  const d = gsDraft, [min, max] = GS[k];
+  d[k] = Math.min(max, Math.max(min, d[k] + dir));
+  if (k === "rooms" && d.adults < d.rooms) d.adults = d.rooms;            // at least one adult per room
+  if (k === "adults" && d.adults < d.rooms) d.rooms = d.adults;
+  d.ages.length = Math.min(d.ages.length, d.children);
+  renderGuests();
+}
+function doneGuests(){
+  const d = gsDraft, missing = [];
+  for (let i = 0; i < d.children; i++) if (d.ages[i] === undefined || d.ages[i] === "") missing.push(i);
+  if (missing.length) {
+    missing.forEach(i => $(`#gs-ages .gs-age[data-i="${i}"]`).closest(".rv-box").classList.add("is-err"));
+    const h = $("#gs-help"); if (h) { h.textContent = "Select an age for each child"; h.classList.add("is-err"); }
+    return;
+  }
+  Object.assign(rvForm, { rooms: d.rooms, adults: d.adults, children: d.children, ages: d.ages.slice(), guests: true });
+  const v = $("#rv-g-v"); v.textContent = guestsLabel(rvForm); v.classList.remove("is-ph");
+  closeSheet(); rvCheck();
+}
+
+// Form inputs on the review screen and in the guests sheet
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "rv-room") { rvForm.room = t.value; rvCheck(); }
+  else if (t.id === "rv-price") {
+    const digits = t.value.replace(/\D/g, "").replace(/^0+/, "").slice(0, 8);
+    rvForm.price = digits; t.value = fmtINR(digits); rvCheck();
+  }
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if (t.id === "rv-ci" || t.id === "rv-co") {
+    const k = t.id.slice(3); rvForm[k] = t.value;
+    const v = $(`#rv-${k}-v`); v.textContent = t.value ? fmtDay(t.value) : "Select date"; v.classList.toggle("is-ph", !t.value);
+    if (k === "ci" && t.value) {                       // check-out must be after check-in
+      const next = new Date(t.value + "T00:00"); next.setDate(next.getDate() + 1);
+      const min = next.getFullYear() + "-" + String(next.getMonth() + 1).padStart(2, "0") + "-" + String(next.getDate()).padStart(2, "0");
+      const co = $("#rv-co"); co.min = min;
+      if (rvForm.co && rvForm.co < min) { rvForm.co = ""; co.value = ""; const cv = $("#rv-co-v"); cv.textContent = "Select date"; cv.classList.add("is-ph"); }
+    }
+    rvCheck();
+  } else if (t.classList.contains("gs-age")) {
+    gsDraft.ages[+t.dataset.i] = t.value; renderGuests();
+  }
+});
+// Desktop browsers only open the date picker from the icon; open it from anywhere on the field
+document.addEventListener("click", e => {
+  const t = e.target;
+  if (t.matches && t.matches('#review-body input[type="date"]') && t.showPicker) { try { t.showPicker(); } catch (err) {} }
+});
+
 function stopReview(){ reviewTimers.forEach(clearTimeout); reviewTimers = []; }
 function finishReview(){
   state.reviewDone = true;
+  const partial = reviewMode === "partial";
   document.querySelectorAll("#review-body .rv-slot").forEach(el => el.classList.add("in"));
+  if (partial) { const st = $("#rv-stay"); st.innerHTML = stayFormHTML(); st.classList.add("rv-in"); }
   const sc = $("#screen-review"); sc.classList.add("is-done"); sc.setAttribute("aria-busy", "false");
-  const cta = $("#rv-cta"); cta.disabled = false; cta.textContent = "Looks right, start tracking";
+  const cta = $("#rv-cta"); cta.disabled = partial; cta.textContent = partial ? "Start tracking" : "Looks right, start tracking";
   document.documentElement.classList.remove("review-lock");
+  track("review_result", { mode: reviewMode });
 }
 function openReview(){
   closeSheet(); stopReview();
   if (state.tab !== "review") { reviewFrom = state.tab; exploreScroll = window.scrollY; }
   state.reviewDone = false; state.tab = "review"; renderReview(); render(); window.scrollTo(0,0);
   const sc = $("#screen-review"); sc.classList.remove("screen--push"); void sc.offsetWidth; sc.classList.add("screen--push");
-  REVIEW_STEPS.forEach((ms, i) => reviewTimers.push(setTimeout(() =>
+  REVIEW_STEPS.slice(0, reviewMode === "partial" ? 1 : 4).forEach((ms, i) => reviewTimers.push(setTimeout(() =>
     document.querySelectorAll(`#review-body .rv-slot[data-step="${i + 1}"]`).forEach(el => el.classList.add("in")), ms)));
   reviewTimers.push(setTimeout(finishReview, REVIEW_DONE));
 }
 
 // ---- Price tracking · 1 Initiating ----
+// Matching step: "Finding your hotel on Onto" for ~2.5s, then "Room not found on Onto" (pick your room)
+const TRK_MATCH_MS = 2500;
+const SR_ROOMS = [
+  { img: "assets/sr-photo-1.jpg", name: "Superior Charm", sub: "King bed · Garden view" },
+  { img: "assets/sr-photo-2.jpg", name: "Superior Charm", sub: "King bed · Garden view" },
+  { img: "assets/sr-photo-3.jpg", name: "Superior Charm", sub: "King bed · 2 guests · Garden view" }
+];
+// First time the live card shows, "paint" it: check → draw → fill. Later visits show it finished.
+let paintTimers = [];
+function paintLive(){
+  const c = $("#trk-live"); paintTimers.forEach(clearTimeout); paintTimers = [];
+  c.classList.remove("is-checking", "is-drawing", "is-filled");
+  const foot = () => $("#screen-tracking").classList.add("show-foot");
+  if (state.trkPainted) { foot(); return; }
+  state.trkPainted = true; $("#screen-tracking").classList.remove("show-foot");
+  c.classList.add("is-checking");
+  paintTimers.push(setTimeout(() => { c.classList.remove("is-checking"); c.classList.add("is-drawing"); }, 1200));
+  paintTimers.push(setTimeout(() => { c.classList.remove("is-drawing"); c.classList.add("is-filled"); }, 2400));
+  paintTimers.push(setTimeout(foot, 3100));   // footer slides up once "₹2,420 lower" has landed
+}
+function openRoomPicker(){
+  const typed = reviewMode === "partial" && rvForm && rvForm.room.trim();
+  const room = typed ? rvForm.room.trim() : "Deluxe King Room", meal = typed && rvForm.meal ? rvForm.meal : "Breakfast";
+  $("#sr-sub").textContent = `You entered: ${room} · ${meal}`;
+  const tick = `<img src="assets/sr-check.svg" width="20" height="20" alt=""><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.6l3.6 3.6L16 5.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  $("#sr-list").innerHTML = SR_ROOMS.map((r, i) => `<button class="sr-card press" role="radio" aria-checked="${state.trkRoom === i}" data-action="sr-pick" data-i="${i}">
+      <span class="sr-photo"><img src="${r.img}" alt="" loading="lazy"><img class="sr-dots" src="assets/sr-dots.svg" width="44" height="8" alt=""><span class="sr-tick">${tick}</span></span>
+      <span class="sr-info"><b>${r.name}</b><span>${r.sub}</span>
+        <span class="sr-tags"><span class="sr-tag"><img src="assets/sr-pool.svg" width="16" height="16" alt="">Sea view</span><span class="sr-tag"><img src="assets/sr-meal.svg" width="16" height="16" alt="">Free breakfast</span></span></span>
+    </button>`).join("");
+  openSheet("room"); $("#sheet-room").scrollTop = 0;
+}
+function pickRoom(i, btn){
+  document.querySelectorAll("#sr-list .sr-card").forEach(c => c.setAttribute("aria-checked", String(c === btn)));
+  state.trkRoom = i; track("room_picked", { room: SR_ROOMS[i].name });
+  setTimeout(() => {   // brief beat so the tick is seen, then back to tracking with the room matched
+    closeSheet(); state.trkMatch = "picked"; renderTrkMatch();
+    $("#trk-room-name").textContent = SR_ROOMS[i].name; $("#trk-room-sub").textContent = SR_ROOMS[i].sub;
+  }, 380);
+}
+let trkTimer = null;
+function renderTrkMatch(){
+  const li = $("#trk-match"), tag = $("#trk-tag"), warn = state.trkMatch === "notfound";
+  const live = state.trkMatch === "picked";
+  $("#trk-setup").hidden = live; $("#trk-live").hidden = !live;
+  $("#screen-tracking").classList.toggle("is-live", live);
+  if (!live) $("#screen-tracking").classList.remove("show-foot");
+  if (live) { $("#trk-live-room").textContent = SR_ROOMS[state.trkRoom].name; paintLive(); return; }
+  li.className = "trk-pstep is-now";
+  const room = reviewMode === "partial" && rvForm && rvForm.room.trim() ? rvForm.room.trim() : "Deluxe King Room";
+  li.classList.toggle("is-warn", warn); tag.classList.toggle("is-warn", warn);
+  tag.textContent = warn ? "CHOOSE ROOM" : "SETTING UP";
+  li.innerHTML = warn
+    ? `<span class="trk-pstep__ind"><img src="assets/trk-step-warn.svg" width="20" height="20" alt="Needs attention"></span>
+       <div class="trk-pstep__body"><div><b>Room not found on Onto</b><p>We found The Fig House, but not “${room.replace(/[<>&"]/g, "")}”. Pick your room to start tracking.</p></div>
+         <button class="trk-choose press" data-action="choose-room">Choose your room</button></div>`
+    : `<span class="trk-pstep__ind"><img class="trk-spin" src="assets/trk-step-spinner.svg" width="20" height="20" alt="In progress"></span>
+       <div><b>Finding your hotel on Onto</b><p>Usually under a minute</p></div>`;
+}
 function openTracking(){
+  clearTimeout(trkTimer);
+  if (state.trkMatch !== "notfound") {
+    state.trkMatch = "finding";
+    trkTimer = setTimeout(() => { state.trkMatch = "notfound"; renderTrkMatch(); track("room_not_found"); }, TRK_MATCH_MS);
+  }
+  if (state.trkRoom == null) { $("#trk-room-name").innerHTML = "Deluxe King <small>× 2</small>"; $("#trk-room-sub").textContent = "1 King bed · Breakfast"; }
+  renderTrkMatch();
   closeSheet(); state.tab = "tracking";
+  $("#screen-tracking .trk-notif").hidden = !!state.alertsOn;
+  // "Voucher read" line reflects what was typed in when the voucher was only partly read
+  const f = rvForm, typed = reviewMode === "partial" && f && f.ci && f.co && f.guests;
+  const g = typed ? `${f.adults} adult${f.adults > 1 ? "s" : ""}${f.children ? `, ${f.children} kid${f.children > 1 ? "s" : ""}` : ""}` : "2 adults, 1 kid";
+  const dd = v => new Date(v + "T00:00");
+  const range = typed ? (() => { const a = dd(f.ci), b = dd(f.co), m = x => x.toLocaleDateString("en-US", { month: "short" });
+    return m(a) === m(b) ? `${a.getDate()}–${b.getDate()} ${m(b)}` : `${a.getDate()} ${m(a)} – ${b.getDate()} ${m(b)}`; })() : "12–14 Sep";
+  $("#trk-read-sub").textContent = `The Fig House · ${range} · ${g}`;
   document.querySelectorAll('#screen-tracking [data-icon="hotel"]').forEach(el => { el.innerHTML = ICON.hotel; });
   render(); window.scrollTo(0,0);
   const sc = $("#screen-tracking"); sc.classList.remove("screen--push"); void sc.offsetWidth; sc.classList.add("screen--push");
