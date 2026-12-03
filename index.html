@@ -445,6 +445,15 @@ html.flow-open,html.flow-open body{overflow:hidden}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<!-- Google Analytics (GA4). flow.html runs inside this page and sends its events through track() here. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XDX0F3ELX0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XDX0F3ELX0');
+  function track(name, params){ try { gtag('event', name, params || {}); } catch (e) {} }
+</script>
 </head>
 <body>
 <div class="app">
@@ -786,10 +795,10 @@ document.addEventListener("click", e => {
   if (tab) { state.tab = tab.dataset.tab; render(); window.scrollTo(0,0); return; }
   const a = e.target.closest("[data-action]"); if (!a) return;
   switch (a.dataset.action) {
-    case "upload": openSheet("upload"); break;
+    case "upload": track("track_cta_tap", {from: a.closest("#screen-review") ? "review" : "home"}); openSheet("upload"); break;
     case "how": openSheet("how"); break;
     case "seehow": openSheet("seehow"); break;
-    case "search": openFlow(); break;
+    case "search": track("search_open"); openFlow(); break;
     case "search-back": state.tab = searchFrom; render(); window.scrollTo(0, searchFrom === "explore" ? exploreScroll : 0); break;
     case "search-clear": state.search.q = ""; renderSearch(); $("#sinput").focus(); break;
     case "search-pick": state.search.place = a.dataset.name.split(",")[0]; state.search.q = ""; state.search.open = "when"; renderSearch(); break;
@@ -804,8 +813,8 @@ document.addEventListener("click", e => {
     case "pick-file": $("#file").click(); break;
     case "sample": startTracking(); break;
     case "whatsapp": toast("Sending on WhatsApp isn’t part of this test"); break;
-    case "upload-file": if (TRACK_FLOW_ENABLED) openReview(); else toast("Uploading isn’t part of this test"); break;
-    case "review-confirm": stopReview(); state.tracking = "active"; state.justAdded = true; openTracking(); break;
+    case "upload-file": track("upload_booking"); if (TRACK_FLOW_ENABLED) openReview(); else toast("Uploading isn’t part of this test"); break;
+    case "review-confirm": track("review_start_tracking"); stopReview(); state.tracking = "active"; state.justAdded = true; openTracking(); break;
     case "open-tracking": exploreScroll = window.scrollY; openTracking(); break;
     case "tracking-back": state.tab = "explore"; render(); window.scrollTo(0, 0); break;
     case "alerts-on": a.disabled = true; a.textContent = "Alerts on"; toast("We’ll alert you when the price drops"); break;

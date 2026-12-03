@@ -950,7 +950,10 @@ function killToast(){ toastLive=false; hideToast(); setTimeout(()=>{ if(!toastLi
 /* ---------- navigation ---------- */
 const screens=['s-plp','s-hotel','s-co','s-done'];
 let cur='s-plp';
+// Analytics: forward to the parent page’s GA4 (no-op when opened on its own)
+function track(n,p){ try{ const t=(window.parent!==window&&window.parent.track)||window.track; if(t&&t!==track) t(n,p); }catch(e){} }
 function go(to){
+  if(to==='s-co') track('checkout_view',{hotel:hotel&&hotel.name});
   const fi=screens.indexOf(cur), ti=screens.indexOf(to);
   screens.forEach((s,i)=>{ const el=$(s); el.classList.toggle('off-l',i<ti); el.classList.toggle('off-r',i>ti); });
   cur=to; $('phone').classList.toggle('home',to==='s-search'); $('phone').classList.toggle('dn',to==='s-done');
@@ -1040,6 +1043,7 @@ function roomsFor(h){
     return {...r,rates}; });
 }
 function openHotel(h){
+  track('hotel_open',{hotel:h.name});
   selRoom=null; selState=null; hotel=h; ROOMS=roomsFor(h); $('hp-name').textContent=h.name; $('hp-area').textContent=h.area+', Goa'; $('hp-rate').textContent=h.rate; $('hp-rc').textContent='('+h.rc+')';
   const pics=[h.img,'pooldeck','bed2','hut','teak','palms'].filter((v,i,a)=>a.indexOf(v)===i).slice(0,5);
   const cls=['w','a','b','b','a'];
@@ -1089,7 +1093,7 @@ function bars(){ const onHotel=cur==='s-hotel', has=selRoom!==null;
   $('selbar').classList.toggle('out',!(onHotel&&has)); $('fbar').classList.toggle('out',!(onHotel&&!has&&tab==='photos'));
   $('tab-rooms').classList.toggle('has-bar',has);
   if(has){ const st=selState; const on=st.fc&&ROOMS[selRoom].rates[st.meal][1]!=null; $('sb-amt').textContent=inr(ROOMS[selRoom].rates[st.meal][on?1:0]); } }
-function openCfg(i,restore){ cfgIdx=i; R=ROOMS[i]; celebrate=false; lastTotal=''; lastFcTag='';
+function openCfg(i,restore){ track('room_configure',{room:ROOMS[i]&&ROOMS[i].name}); cfgIdx=i; R=ROOMS[i]; celebrate=false; lastTotal=''; lastFcTag='';
   if(restore&&selRoom===i&&selState){ meal=selState.meal; fc=selState.fc; fcChoice={...selState.fcChoice}; lastOn=true; }
   else { fcChoice={}; lastOn=null; meal='ro'; autoFc(); }
   $('cf-img').src=IMG[R.img]; $('cf-name').textContent=R.name; $('cf-sub').textContent=R.sub; renderCfg(false); sheet('sh-cfg'); requestAnimationFrame(pointer); }
@@ -1199,6 +1203,7 @@ function renderCheckout(){
   $('g-ph').addEventListener('input',e=>{ const d=e.target.value.replace(/\D/g,'').slice(0,10); e.target.value=d.length>5?d.slice(0,5)+' '+d.slice(5):d; });
   $('co-pay').onclick=()=>{
     const bad=RULES.filter(([id,rule])=>{ $(id).dataset.tried='1'; return !check(id,rule); });
+    track('checkout_submit',{valid:!bad.length,free_cancellation:!!fc});
     if(bad.length){ const first=$(bad[0][0]); first.closest('.cx-field').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>first.focus({preventScroll:true}),350); return; }
     pt('Payment isn’t part of this test');
   };
