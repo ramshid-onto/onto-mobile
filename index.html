@@ -439,9 +439,22 @@ html.on-review .toast{bottom:auto;top:calc(var(--safe-top) + 16px)}
 .trk-pstep.is-done > div{padding-bottom:18px}
 .trk-pstep b{font:500 16px/22px var(--font-body);color:var(--color-text-strong)}
 .trk-pstep.is-now b{font-weight:700;color:var(--color-text-primary)}
-.trk-pstep p{font:500 12px/16px var(--font-body);color:var(--color-text-tertiary)}
+.trk-pstep p{font:500 14px/20px var(--font-body);color:var(--color-text-tertiary)}
+#trk-setup .trk-card__head p{font:500 14px/20px var(--font-body)}
 .trk-spin{animation:rv-spin .9s linear infinite}
 .trk-live.is-warn{background:#cc780d}
+/* Room not matched → closest match on Onto */
+.trk-card .trk-prog + .trk-closest{margin-top:-10px}
+.trk-closest[hidden]{display:none}
+.trk-closest{display:flex;flex-direction:column;gap:16px;padding:16px;border:1px solid #e0e0e0;border-radius:16px;animation:rv-in .4s ease-out both}
+.trk-closest__room{display:flex;gap:12px;align-items:flex-start}
+.trk-closest__room > img{flex:none;width:64px;height:51px;border-radius:7px;object-fit:cover}
+.trk-closest__room > div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.trk-closest__tag{padding:2px 6px;border-radius:4px;background:#e7f4ee;font:700 12px/16px var(--font-body);color:var(--color-icon-brand)}
+.trk-closest__room b{font:700 16px/22px var(--font-body);color:var(--color-text-strong)}
+.trk-closest__room p{font:500 14px/20px var(--font-body);color:var(--color-text-tertiary)}
+.trk-closest__acts{display:flex;align-items:center;gap:16px}
+.trk-closest__all{font:700 14px/20px var(--font-body);color:var(--color-text-strong)}
 /* Live price card (after the room is picked) */
 .trk-card[hidden]{display:none}
 .trk-card--live{gap:0;border-radius:24px;border:0;box-shadow:0 6px 5.5px rgba(0,0,0,.07),0 1.8px 1.66px rgba(0,0,0,.05),0 .75px .69px rgba(0,0,0,.04),0 .27px .25px rgba(0,0,0,.02);animation:rv-in .45s ease-out both}
@@ -518,6 +531,7 @@ html.on-review .toast{bottom:auto;top:calc(var(--safe-top) + 16px)}
 .sr-card[aria-checked="true"] .sr-tick img{display:none}
 .sr-card[aria-checked="true"] .sr-tick svg{display:block}
 .sr-info{display:flex;flex-direction:column;gap:6px}
+.sr-match{align-self:flex-start}
 .sr-info b{font:700 18px/1.1 var(--font-body);color:var(--color-text-primary)}
 .sr-info span{font:500 14px/normal var(--font-body);color:var(--color-text-tertiary)}
 .sr-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -723,6 +737,11 @@ html.flow-open,html.flow-open body{overflow:hidden}
               <div><b>Voucher read</b><p id="trk-read-sub">The Fig House · 12–14 Sep · 2 adults, 1 kid</p></div></li>
             <li class="trk-pstep is-now" id="trk-match" role="status"></li>
           </ol>
+          <div class="trk-closest" id="trk-closest" hidden>
+            <div class="trk-closest__room"><img src="assets/sr-photo-1.jpg" width="64" height="51" alt="">
+              <div><span class="trk-closest__tag">Closest match on Onto</span><b>Deluxe Double</b><p>1 King bed · Breakfast</p></div></div>
+            <div class="trk-closest__acts"><button class="trk-choose press" data-action="track-match">Track this room</button><button class="trk-closest__all press" data-action="choose-room">See all rooms</button></div>
+          </div>
         </section>
         <section class="trk-card trk-card--live" id="trk-live" aria-label="Price tracking" hidden>
           <div class="trk-card__head"><div><h2>Price tracking</h2><p class="trk-for">for your <b id="trk-live-room">Deluxe King</b> room</p></div><span class="trk-live trk-live--on">LIVE</span></div>
@@ -1001,6 +1020,7 @@ document.addEventListener("click", e => {
     case "rv-meal": rvForm.meal = a.dataset.m; document.querySelectorAll("#review-body .rv-chip").forEach(c => c.setAttribute("aria-pressed", String(c === a))); rvCheck(); break;
     case "rv-price-edit": { const pc = $("#rv-pricecard"); pc.innerHTML = priceFieldHTML("43,625"); rvForm.price = "43625"; rvForm.priceEdit = true; const i = $("#rv-price"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); break; }
     case "choose-room": track("choose_room_tap"); openRoomPicker(); break;
+    case "track-match": state.trkRoom = "match"; track("room_picked", { room: MATCH_ROOM.name, via: "closest_match" }); applyRoom("match"); window.scrollTo({ top: 0, behavior: "smooth" }); break;
     case "book-onto": track("book_on_onto_tap"); toast("Booking on Onto isn’t part of this test yet"); break;
     case "sr-pick": pickRoom(Number(a.dataset.i), a); break;
     case "review-confirm": if (a.disabled) break; state.trkMatch = null; state.trkRoom = null; state.trkPainted = false; track("review_start_tracking"); stopReview(); state.tracking = "active"; state.justAdded = true; openTracking(); break;
@@ -1313,6 +1333,12 @@ function paintLive(){
   paintTimers.push(setTimeout(() => { c.classList.remove("is-drawing"); c.classList.add("is-filled"); }, 2400));
   paintTimers.push(setTimeout(foot, 3100));   // footer slides up once "₹2,420 lower" has landed
 }
+const MATCH_ROOM = { img: "assets/sr-photo-1.jpg", name: "Deluxe Double", sub: "1 King bed · Breakfast" };
+const roomOf = i => i === "match" ? MATCH_ROOM : SR_ROOMS[i];
+function applyRoom(i){
+  state.trkMatch = "picked"; renderTrkMatch();
+  $("#trk-room-name").textContent = roomOf(i).name; $("#trk-room-sub").textContent = roomOf(i).sub;
+}
 function openRoomPicker(){
   const typed = reviewMode === "partial" && rvForm && rvForm.room.trim();
   const room = typed ? rvForm.room.trim() : "Deluxe King Room", meal = typed && rvForm.meal ? rvForm.meal : "Breakfast";
@@ -1320,7 +1346,7 @@ function openRoomPicker(){
   const tick = `<img src="assets/sr-check.svg" width="20" height="20" alt=""><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.6l3.6 3.6L16 5.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   $("#sr-list").innerHTML = SR_ROOMS.map((r, i) => `<button class="sr-card press" role="radio" aria-checked="${state.trkRoom === i}" data-action="sr-pick" data-i="${i}">
       <span class="sr-photo"><img src="${r.img}" alt="" loading="lazy"><img class="sr-dots" src="assets/sr-dots.svg" width="44" height="8" alt=""><span class="sr-tick">${tick}</span></span>
-      <span class="sr-info"><b>${r.name}</b><span>${r.sub}</span>
+      <span class="sr-info">${i === 0 ? `<span class="trk-closest__tag sr-match">Closest match on Onto</span>` : ""}<b>${r.name}</b><span>${r.sub}</span>
         <span class="sr-tags"><span class="sr-tag"><img src="assets/sr-pool.svg" width="16" height="16" alt="">Sea view</span><span class="sr-tag"><img src="assets/sr-meal.svg" width="16" height="16" alt="">Free breakfast</span></span></span>
     </button>`).join("");
   openSheet("room"); $("#sheet-room").scrollTop = 0;
@@ -1329,8 +1355,7 @@ function pickRoom(i, btn){
   document.querySelectorAll("#sr-list .sr-card").forEach(c => c.setAttribute("aria-checked", String(c === btn)));
   state.trkRoom = i; track("room_picked", { room: SR_ROOMS[i].name });
   setTimeout(() => {   // brief beat so the tick is seen, then back to tracking with the room matched
-    closeSheet(); state.trkMatch = "picked"; renderTrkMatch();
-    $("#trk-room-name").textContent = SR_ROOMS[i].name; $("#trk-room-sub").textContent = SR_ROOMS[i].sub;
+    closeSheet(); applyRoom(i);
   }, 380);
 }
 let trkTimer = null;
@@ -1339,16 +1364,16 @@ function renderTrkMatch(){
   const live = state.trkMatch === "picked";
   $("#trk-setup").hidden = live; $("#trk-live").hidden = !live;
   $("#screen-tracking").classList.toggle("is-live", live);
+  $("#screen-tracking .trk-notif").hidden = !live || !!state.alertsOn;   // alert prompt only once tracking is live
   if (!live) $("#screen-tracking").classList.remove("show-foot");
-  if (live) { $("#trk-live-room").textContent = SR_ROOMS[state.trkRoom].name; paintLive(); return; }
+  if (live) { $("#trk-closest").hidden = true; $("#trk-live-room").textContent = roomOf(state.trkRoom).name; paintLive(); return; }
   li.className = "trk-pstep is-now";
-  const room = reviewMode === "partial" && rvForm && rvForm.room.trim() ? rvForm.room.trim() : "Deluxe King Room";
-  li.classList.toggle("is-warn", warn); tag.classList.toggle("is-warn", warn);
+  tag.classList.toggle("is-warn", warn);
   tag.textContent = warn ? "CHOOSE ROOM" : "SETTING UP";
+  $("#trk-closest").hidden = !warn;
   li.innerHTML = warn
-    ? `<span class="trk-pstep__ind"><img src="assets/trk-step-warn.svg" width="20" height="20" alt="Needs attention"></span>
-       <div class="trk-pstep__body"><div><b>Room not found on Onto</b><p>We found The Fig House, but not “${room.replace(/[<>&"]/g, "")}”. Pick your room to start tracking.</p></div>
-         <button class="trk-choose press" data-action="choose-room">Choose your room</button></div>`
+    ? `<span class="trk-pstep__ind"><img src="assets/trk-step-warn2.svg" width="20" height="20" alt="Needs attention"></span>
+       <div><b>Finding your hotel on Onto</b><p>Looks like the room is named different on Onto, this looks like the same room</p></div>`
     : `<span class="trk-pstep__ind"><img class="trk-spin" src="assets/trk-step-spinner.svg" width="20" height="20" alt="In progress"></span>
        <div><b>Finding your hotel on Onto</b><p>Usually under a minute</p></div>`;
 }
@@ -1361,7 +1386,6 @@ function openTracking(){
   if (state.trkRoom == null) { $("#trk-room-name").innerHTML = "Deluxe King <small>× 2</small>"; $("#trk-room-sub").textContent = "1 King bed · Breakfast"; }
   renderTrkMatch();
   closeSheet(); state.tab = "tracking";
-  $("#screen-tracking .trk-notif").hidden = !!state.alertsOn;
   // "Voucher read" line reflects what was typed in when the voucher was only partly read
   const f = rvForm, typed = reviewMode === "partial" && f && f.ci && f.co && f.guests;
   const g = typed ? `${f.adults} adult${f.adults > 1 ? "s" : ""}${f.children ? `, ${f.children} kid${f.children > 1 ? "s" : ""}` : ""}` : "2 adults, 1 kid";
